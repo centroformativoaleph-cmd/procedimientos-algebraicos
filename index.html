@@ -1,0 +1,189 @@
+<!-- ========================================================= -->
+<!-- SCRIPTS PARA EL VISUALIZADOR (NO COPIAR A MOODLE)         -->
+<!-- ========================================================= -->
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<!-- ========================================================= -->
+<!-- INICIO DEL CONTENIDO PARA MOODLE (Copiar desde aquí)      -->
+<!-- ========================================================= -->
+<div style="max-width: 900px; margin: 0 auto; background-color: #ffffff; padding: 40px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-top: 10px solid #0f766e; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1e293b; line-height: 1.8;">
+  
+  <!-- Encabezado Estilo Institucional -->
+  <div style="text-align: center; margin-bottom: 45px; border-bottom: 2px solid #f1f5f9; padding-bottom: 30px;">
+    <h1 style="color: #0f766e; font-size: 34px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 900;">
+      Procedimientos Algebraicos Avanzados</h1>
+    <p style="color: #f97316; font-size: 18px; font-weight: 600; margin: 0;">
+      Módulo de Matemáticas | Preparación para Certificación EXACER</p>
+  </div>
+
+  <!-- Introducción Teórica -->
+  <div style="margin-bottom: 40px; background-color: #f0fdfa; padding: 30px; border-radius: 15px; border: 1px solid #ccfbf1;">
+    <p style="font-size: 17px; text-align: justify; margin: 0;">
+      El estudio de los <strong>procedimientos algebraicos</strong> en el nivel bachillerato permite simplificar el cálculo de expansiones de potencias y probabilidades. Esta guía utiliza las bases de la <i>combinatoria</i> y el <i>análisis matemático</i> para resolver binomios de grado superior sin recurrir a la multiplicación iterativa, optimizando el tiempo de respuesta en su evaluación. Nos basaremos en los conceptos de autores clásicos como <strong>Walpole, Spiegel y Purcell</strong> para estructurar este aprendizaje.
+    </p>
+  </div>
+
+  <!-- 1. LA FUNCIÓN FACTORIAL -->
+  <div style="margin-bottom: 50px;">
+    <h2 style="color: #0f766e; font-size: 26px; border-left: 6px solid #f97316; padding-left: 15px; margin-bottom: 25px; font-weight: 700;">
+      1. La Función Factorial \(n!\)</h2>
+    
+    <p style="font-size: 16px; text-align: justify; margin-bottom: 20px;">
+      De acuerdo con la <strong>Definición 2.8</strong> de la bibliografía de <i>Walpole</i>, para cualquier entero no negativo \(n\), el símbolo \(n!\), denominado "n factorial", representa el producto de todos los números naturales desde 1 hasta \(n\). Esta función es esencial para el conteo de arreglos u ordenaciones (permutaciones).
+    </p>
+
+    <div style="background-color: #f1f5f9; padding: 25px; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 25px;">
+      <h4 style="margin-top: 0; color: #334155; text-transform: uppercase; font-size: 14px;">Propiedad Recursiva y Definición</h4>
+      <p style="font-style: italic; margin-bottom: 15px; text-align: justify;">
+        Como se menciona en <i>Elementos de Probabilidad</i>, la función factorial puede definirse de forma recursiva: \(n! = n \times (n-1)!\). Esto permite entender que cada factorial contiene a los anteriores, lo cual es vital para simplificar fracciones complejas en el examen.
+      </p>
+      <div style="text-align: center; font-size: 24px; color: #0f766e; font-weight: bold; margin: 20px 0;">
+        \[n! = n \cdot (n-1) \cdot (n-2) \cdot \dots \cdot 3 \cdot 2 \cdot 1\]
+      </div>
+      <div style="margin-top: 15px; padding-top: 15px; border-top: 1px dashed #cbd5e1; font-size: 15px; color: #64748b;">
+        <strong>Casos Especiales Críticos que debes memorizar:</strong>
+        <ul style="margin: 10px 0 0 0;">
+          <li>\(0! = 1\) (Por convención para que las fórmulas de combinaciones sean consistentes).</li>
+          <li>\(1! = 1\)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="background-color: #fff7ed; padding: 25px; border-radius: 10px; border-left: 5px solid #f97316;">
+      <h4 style="color: #c2410c; margin-top: 0; font-size: 18px;">Ejemplo de Aplicación Detallado</h4>
+      <p style="margin-bottom: 10px; text-align: justify;">Calcular <strong>\(5!\)</strong> no es solo realizar una multiplicación; en probabilidad, representa el número de formas de organizar 5 objetos distintos en una fila:</p>
+      <ul style="list-style-type: none; padding-left: 0;">
+        <li style="margin-bottom: 8px;">&bull; <strong>Planteamiento inicial:</strong> \(5 \cdot 4 \cdot 3 \cdot 2 \cdot 1\).</li>
+        <li style="margin-bottom: 8px;">&bull; <strong>Desarrollo acumulativo:</strong> Iniciamos con \(5 \times 4 = 20\). Luego \(20 \times 3 = 60\). Después \(60 \times 2 = 120\). Finalmente \(120 \times 1 = 120\).</li>
+        <li>&bull; <strong>Conclusión:</strong> El valor escalar de \(5!\) es 120. ¡Existen 120 combinaciones posibles para esos 5 objetos!</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2. COEFICIENTE BINOMIAL -->
+  <div style="margin-bottom: 50px;">
+    <h2 style="color: #0f766e; font-size: 26px; border-left: 6px solid #f97316; padding-left: 15px; margin-bottom: 25px; font-weight: 700;">
+      2. Coeficiente Binomial \(\binom{n}{k}\)</h2>
+    
+    <p style="font-size: 16px; text-align: justify; margin-bottom: 20px;">
+      El coeficiente binomial, según el autor <i>Spiegel</i>, representa los números que aparecen en la expansión de un binomio \((x+y)^n\). En contextos de probabilidad, se interpreta como el número de formas de seleccionar un subconjunto de \(k\) elementos de un conjunto total de \(n\) elementos, donde el orden no importa.
+    </p>
+
+    <div style="background-color: #f1f5f9; padding: 30px; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 30px;">
+      <h4 style="margin-top: 0; color: #334155; text-transform: uppercase; font-size: 14px;">La Fórmula de Combinaciones (Spiegel)</h4>
+      <div style="text-align: center; font-size: 26px; color: #0f766e; font-weight: bold; margin: 15px 0;">
+        \[\binom{n}{k} = C(n,k) = \frac{n!}{k!(n-k)!}\]
+      </div>
+      <p style="margin-top: 15px; font-size: 15px; color: #475569; text-align: justify;">
+        <strong>Interpretación de variables:</strong> \(n\) es el grado del binomio y \(k\) es la posición del término deseado. Una propiedad fundamental es la simetría: \(\binom{n}{k} = \binom{n}{n-k}\). Esto significa que elegir 2 de 6 elementos es lo mismo que elegir a los 4 que se quedan fuera.
+      </p>
+    </div>
+
+    <div style="border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden;">
+      <div style="background-color: #f1f5f9; padding: 15px; font-weight: bold; border-bottom: 1px solid #e2e8f0; color: #0f766e;">
+        Análisis de Procedimiento: Calcular \(\binom{6}{2}\)
+      </div>
+      <div style="padding: 25px;">
+        <p style="margin-bottom: 15px; text-align: justify;"><strong>1. Sustitución:</strong> Identificamos el total \(n=6\) y la selección \(k=2\). La diferencia \(n-k\) es 4.
+        \[\binom{6}{2} = \frac{6!}{2! \cdot (6-2)!} = \frac{6!}{2! \cdot 4!}\]</p>
+        <p style="margin-bottom: 15px; text-align: justify;"><strong>2. Simplificación:</strong> Aplicamos la propiedad recursiva de Walpole. Expandimos el \(6!\) solo hasta encontrar el \(4!\) para eliminarlo.
+        \[\frac{6 \cdot 5 \cdot \mathbf{4!}}{2 \cdot 1 \cdot \mathbf{4!}}\]</p>
+        <p style="margin-bottom: 0; text-align: justify;"><strong>3. Resultado:</strong> Tras la cancelación, operamos: \(\frac{30}{2} = 15\). Existen 15 formas distintas de armar parejas de un grupo de 6.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. EL TRIÁNGULO DE PASCAL -->
+  <div style="margin-bottom: 50px;">
+    <h2 style="color: #0f766e; font-size: 26px; border-left: 6px solid #f97316; padding-left: 15px; margin-bottom: 25px; font-weight: 700;">
+      3. El Triángulo de Pascal</h2>
+    <p style="font-size: 16px; text-align: justify; margin-bottom: 25px;">
+      Como se ilustra en las fuentes de <i>Purcell</i>, el Triángulo de Pascal es un arreglo numérico donde cada fila contiene los coeficientes binomiales para una potencia \(n\) específica. Es el método más rápido para el examen EXACER cuando el exponente es pequeño.
+    </p>
+
+    <div style="background-color: #f8fafc; padding: 35px; border-radius: 15px; text-align: center; margin-bottom: 30px; border: 1px solid #e2e8f0;">
+      <table style="margin: 0 auto; border-collapse: separate; border-spacing: 15px; font-family: 'Courier New', monospace; font-size: 22px; color: #0f766e; font-weight: bold;">
+        <tr><td></td><td></td><td></td><td>1</td><td></td><td></td><td></td><td><small style="color:#94a3b8; font-weight: normal;">(n=0)</small></td></tr>
+        <tr><td></td><td></td><td>1</td><td></td><td>1</td><td></td><td></td><td><small style="color:#94a3b8; font-weight: normal;">(n=1)</small></td></tr>
+        <tr><td></td><td>1</td><td></td><td>2</td><td></td><td>1</td><td></td><td><small style="color:#94a3b8; font-weight: normal;">(n=2)</small></td></tr>
+        <tr><td>1</td><td></td><td>3</td><td></td><td>3</td><td></td><td>1</td><td><small style="color:#94a3b8; font-weight: normal;">(n=3)</small></td></tr>
+        <tr><td style="background:#0f766e; color:white; border-radius:50%">1</td><td style="background:#0f766e; color:white; border-radius:50%">4</td><td style="background:#0f766e; color:white; border-radius:50%">6</td><td style="background:#0f766e; color:white; border-radius:50%">4</td><td style="background:#0f766e; color:white; border-radius:50%">1</td><td></td><td></td><td><small style="color:#94a3b8; font-weight: normal;">(n=4)</small></td></tr>
+      </table>
+      <div style="margin-top: 25px; background: white; padding: 25px; border-radius: 8px; border: 1px solid #e2e8f0; text-align: left;">
+        <p style="margin-top: 0; font-weight: bold; color: #0f766e;">Propiedad de Adición (Ley de Pascal):</p>
+        <p style="margin: 0; font-size: 15px; color: #475569; text-align: justify;">
+          Cualquier número dentro de una fila se obtiene sumando los dos números superiores. Por ejemplo, en la fila \(n=4\), el número central \(6\) es el resultado de sumar \(3 + 3\) de la fila anterior. Esta técnica te permite construir el triángulo rápidamente en tu hoja de borrador durante la prueba.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. TEOREMA DEL BINOMIO -->
+  <div style="margin-bottom: 50px;">
+    <h2 style="color: #0f766e; font-size: 26px; border-left: 6px solid #f97316; padding-left: 15px; margin-bottom: 25px; font-weight: 700;">
+      4. Teorema del Binomio</h2>
+    
+    <p style="font-size: 16px; text-align: justify; margin-bottom: 20px;">
+      El <strong>Teorema del Binomio</strong> (o Binomio de Newton) establece la expansión algebraica de potencias de la forma \((a+b)^n\). Las fuentes de <i>Purcell</i> destacan que el número de términos en el resultado final es siempre exactamente \(n+1\).
+    </p>
+
+    <div style="background-color: #f1f5f9; padding: 25px; border-radius: 10px; text-align: center; margin-bottom: 30px; border: 1px solid #e2e8f0;">
+      <h4 style="margin-top: 0; color: #334155; text-transform: uppercase; font-size: 14px;">Expansión General (Fórmula de Newton)</h4>
+      <div style="text-align: center; font-size: 24px; color: #0f766e; font-weight: bold; margin: 15px 0;">
+        \[(a+b)^n = \sum_{k=0}^{n} \binom{n}{k} a^{n-k} b^k\]
+      </div>
+      <p style="margin-top: 10px; font-size: 14px; color: #64748b; text-align: justify;">
+        Los exponentes de \(a\) disminuyen gradualmente (\(n, n-1, \dots, 0\)) mientras que los de \(b\) aumentan (\(0, 1, \dots, n\)). En cada término, la suma de los exponentes siempre debe ser igual a \(n\).
+      </p>
+    </div>
+
+    <div style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 30px;">
+      <h3 style="color: #0f766e; margin-top: 0; font-size: 20px;">Estudio de Caso: Expandir \((x+2)^3\)</h3>
+      <p style="text-align: justify; margin-bottom: 20px; font-size: 15px;">Para expandir este binomio de tercer grado, aplicamos la secuencia lógica de construcción:</p>
+      <ol style="font-size: 16px; line-height: 2.2;">
+        <li><strong>Identificar Coeficientes:</strong> Localizamos la fila \(n=3\) en el Triángulo de Pascal: \(1, 3, 3, 1\).</li>
+        <li><strong>Estructurar Potencias de x:</strong> El primer término desciende: \(x^3, x^2, x^1, x^0\).</li>
+        <li><strong>Estructurar Potencias de 2:</strong> El segundo término asciende: \(2^0, 2^1, 2^2, 2^3\).</li>
+        <li><strong>Ensamblaje y Cálculo:</strong>
+          <br>&bull; Término 1: \( 1 \cdot x^3 \cdot 2^0 = 1 \cdot x^3 \cdot 1 = \mathbf{x^3} \)
+          <br>&bull; Término 2: \( 3 \cdot x^2 \cdot 2^1 = 3 \cdot x^2 \cdot 2 = \mathbf{6x^2} \)
+          <br>&bull; Término 3: \( 3 \cdot x^1 \cdot 2^2 = 3 \cdot x \cdot 4 = \mathbf{12x} \)
+          <br>&bull; Término 4: \( 1 \cdot x^0 \cdot 2^3 = 1 \cdot 1 \cdot 8 = \mathbf{8} \)
+        </li>
+      </ol>
+      <div style="margin-top: 20px; padding: 20px; background: #f0fdf4; border-radius: 8px; text-align: center; font-weight: bold; color: #166534; font-size: 20px; border: 1px solid #bbf7d0;">
+        Resultado Expandido: \(x^3 + 6x^2 + 12x + 8\)
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN EVALUACIÓN EXACER -->
+  <div style="margin-top: 60px; border-top: 4px solid #f97316; padding-top: 40px;">
+    <h2 style="color: #0f766e; font-size: 28px; margin-bottom: 25px; font-weight: 800; text-align: center;">
+      Preparación para el Instrumento (Simulador)</h2>
+    
+    <div style="background-color: #ffffff; padding: 35px; border: 1px solid #cbd5e1; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); margin-bottom: 30px;">
+      <p style="font-weight: bold; font-size: 18px; margin-top: 0; color: #1e293b; line-height: 1.6;">
+        Reactivo Muestra. Identifique el valor del tercer término en la expansión de \((x + y)^4\), aplicando las propiedades del Teorema del Binomio.
+      </p>
+      <div style="margin-top: 20px;">
+        <div style="margin-bottom: 12px; padding: 15px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc;">A) \(4x^3y\)</div>
+        <div style="margin-bottom: 12px; padding: 15px; border: 2px solid #0f766e; border-radius: 8px; background: #f0fdfa; font-weight: bold; color: #0f766e;">B) \(6x^2y^2\) (Respuesta Correcta)</div>
+        <div style="margin-bottom: 12px; padding: 15px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc;">C) \(4xy^3\)</div>
+        <div style="margin-bottom: 0; padding: 15px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc;">D) \(x^2y^2\)</div>
+      </div>
+    </div>
+
+    <div style="background-color: #f8fafc; padding: 30px; border-radius: 10px; border-left: 6px solid #0f766e; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+      <h4 style="color: #0f766e; margin-top: 0; font-size: 19px; display: flex; align-items: center;">
+        <span style="background: #0f766e; color: white; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 14px;">i</span> 
+        Justificación Técnica para el Sustentante:
+      </h4>
+      <p style="font-size: 16px; margin: 0; text-align: justify; color: #334155;">
+        Para un binomio de potencia \(n=4\), el número total de términos es \(4+1 = 5\). El término central es el tercero. Consultamos la fila \(n=4\) del Triángulo de Pascal (\(1, 4, \mathbf{6}, 4, 1\)); el tercer coeficiente es \(6\). Siguiendo la regla de exponentes: el primer término (\(x\)) desciende desde 4 hasta 2 (\(x^4, x^3, \mathbf{x^2}\)) y el segundo (\(y\)) asciende desde 0 hasta 2 (\(y^0, y^1, \mathbf{y^2}\)). Por lo tanto, el término exacto es \(6x^2y^2\).
+      </p>
+    </div>
+  </div>
+</div>
+<!-- FIN DEL CONTENIDO PARA MOODLE -->
